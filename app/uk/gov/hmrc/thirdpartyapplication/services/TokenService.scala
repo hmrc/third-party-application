@@ -16,7 +16,6 @@
 
 package uk.gov.hmrc.thirdpartyapplication.services
 
-import java.security.SecureRandom
 import javax.inject.Singleton
 
 import uk.gov.hmrc.apiplatform.modules.common.domain.models.ClientId
@@ -26,9 +25,6 @@ import uk.gov.hmrc.thirdpartyapplication.models.db.StoredToken
 class TokenService {
 
   def createEnvironmentToken(): StoredToken = {
-    val randomBytes: Array[Byte] = new Array[Byte](16)
-    new SecureRandom().nextBytes(randomBytes)
-    val accessToken              = randomBytes.map("%02x".format(_)).mkString
-    StoredToken(ClientId.random, accessToken)
+    StoredToken(ClientId.random)
   }
 }

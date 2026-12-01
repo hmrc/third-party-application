@@ -31,20 +31,13 @@ trait ApplicationRepositoryTestData extends StoredApplicationFixtures with Colla
   lazy val defaultGrantLength = GrantLength.EIGHTEEN_MONTHS.period
   lazy val newGrantLength     = GrantLength.ONE_MONTH.period
 
-  private def generateClientId = ClientId.random
-
-  private def generateAccessToken = {
-    val lengthOfRandomToken = 5
-    nextString(lengthOfRandomToken)
-  }
-
   def createAppWithStatusUpdatedOn(
       state: State,
       updatedOn: Instant = instant
     ): StoredApplication =
     anApplicationDataForTest(
       id = ApplicationId.random,
-      prodClientId = generateClientId
+      prodClientId = ClientId.random
     ).withState(
       ApplicationState(
         state,
@@ -72,7 +65,7 @@ trait ApplicationRepositoryTestData extends StoredApplicationFixtures with Colla
       .withId(id)
       .withState(appStateTesting)
       .withName(ApplicationName(s"MyApp-$id"))
-      .copy(tokens = ApplicationTokens(StoredToken(prodClientId, generateAccessToken, clientSecrets)))
+      .copy(tokens = ApplicationTokens(StoredToken(prodClientId, clientSecrets)))
   }
 
   def aClientSecret(id: ClientSecret.Id = ClientSecret.Id.random, name: String = "", lastAccess: Option[Instant] = None, hashedSecret: String = "") =

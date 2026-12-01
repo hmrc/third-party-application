@@ -30,7 +30,6 @@ class TokenServiceSpec extends AsyncHmrcSpec {
       val result: StoredToken = underTest.createEnvironmentToken()
 
       result.clientId.value.length shouldBe 28
-      result.accessToken.length shouldBe 32
       result.clientSecrets shouldBe empty
     }
 
@@ -39,7 +38,6 @@ class TokenServiceSpec extends AsyncHmrcSpec {
       val secondResult: StoredToken = underTest.createEnvironmentToken()
 
       firstResult.clientId should not equal secondResult.clientId
-      firstResult.accessToken should not equal secondResult.accessToken
     }
   }
 }

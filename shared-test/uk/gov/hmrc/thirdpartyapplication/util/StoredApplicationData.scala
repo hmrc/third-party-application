@@ -27,10 +27,7 @@ object StoredApplicationData extends FixedClock {
 
   def aSecret(secret: String): StoredClientSecret = StoredClientSecret(secret.takeRight(4), hashedSecret = secret.bcrypt(4), createdOn = instant)
 
-  val serverToken           = "b3c83934c02df8b111e7f9f8700000"
-  val serverTokenLastAccess = instant
-
-  val productionToken = StoredToken(ClientId("aaa"), serverToken, List(aSecret("secret1"), aSecret("secret2")), Some(serverTokenLastAccess))
+  val productionToken = StoredToken(ClientId("aaa"), List(aSecret("secret1"), aSecret("secret2")))
 
   val appName = ApplicationName("MyApp")
 
@@ -54,8 +51,6 @@ object StoredApplicationData extends FixedClock {
 
 trait StoredApplicationFixtures extends CoreApplicationFixtures with FixedClock {
   val productionToken       = StoredApplicationData.productionToken
-  val serverToken           = StoredApplicationData.serverToken
-  val serverTokenLastAccess = StoredApplicationData.serverTokenLastAccess
 
   val storedApp = StoredApplicationData.storedApp
 
