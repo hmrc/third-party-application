@@ -45,6 +45,7 @@ class QueryControllerISpec extends ServerBaseISpec with WiremockSugar with Befor
   override protected def appBuilder: GuiceApplicationBuilder =
     new GuiceApplicationBuilder()
       .configure(
+        "mongodb.uri"                                    -> "mongodb://localhost:27017/third-party-application-test",
         "microservice.services.api-platform-events.port" -> stubPort
       )
 
