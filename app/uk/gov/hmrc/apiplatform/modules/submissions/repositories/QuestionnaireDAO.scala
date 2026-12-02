@@ -693,6 +693,82 @@ object QuestionnaireDAO {
       )
     }
 
+    object MarketingYourSoftware {
+
+      val question1 = Question.YesNoQuestion(
+        Question.Id("169f2ba5-4a07-438a-8eaa-cfc0efd5cdcf"),
+        Wording("Do you use HMRC logos in your software, marketing or website?"),
+        statement = None,
+        yesMarking = Mark.Warn,
+        noMarking = Mark.Pass,
+        errorInfo = ErrorInfo("Select yes if you use HMRC logos in your software, marketing or website").some
+      )
+
+      val question2 = Question.ChooseOneOfQuestion(
+        Question.Id("3a37889c-6e6c-4aa8-a818-12ac28f7dcc2"),
+        Wording("Do adverts in your software comply with UK standards?"),
+        statement = Statement(
+          StatementText("Advertising that appears in your software (including third party advertising) must follow:"),
+          StatementBullets(
+            StatementLink("Advertising Standards Authority Codes (opens in new tab)", "https://www.asa.org.uk/codes-and-rulings/advertising-codes.html "),
+            StatementLink("UK marketing and advertising laws (opens in new tab)", "https://www.gov.uk/marketing-advertising-law/regulations-that-affect-advertising ")
+          )
+        ).some,
+        marking = ListMap(
+          (PossibleAnswer("Yes")                                 -> Mark.Pass),
+          (PossibleAnswer("No")                                  -> Mark.Warn),
+          (PossibleAnswer("There are no adverts in my software") -> Mark.Pass)
+        ),
+        errorInfo = ErrorInfo("Select yes if adverts in your software comply with UK standards").some
+      )
+
+      val question3 = Question.ChooseOneOfQuestion(
+        Question.Id("0b4695a0-f9bd-4595-9383-279f64ff3e2e"),
+        Wording("Do you advertise your software as ‘HMRC recognised’?"),
+        statement = Statement(
+          StatementText("Only use ‘HMRC recognised’ when advertising your software.  Do not use terms like ‘accredited’ or ‘approved’.")
+        ).some,
+        marking = ListMap(
+          PossibleAnswer("Yes")                            -> Mark.Pass,
+          PossibleAnswer("No, I call it something else")   -> Mark.Warn,
+          PossibleAnswer("I do not advertise my software") -> Mark.Pass
+        ),
+        errorInfo = ErrorInfo("Select yes if you advertise your software as ‘HMRC recognised’").some
+      )
+
+      val question4 = Question.ChooseOneOfQuestion(
+        Question.Id("1dd933ee-7f89-4eb4-a54e-bc54396afa55"),
+        Wording("Do you get customers’ consent before sharing their personal data for marketing?"),
+        statement = Statement(
+          CompoundFragment(
+            StatementText("You must not share customers’ personal data without their consent. Read the "),
+            StatementLink(
+              "Direct Marketing Guidance (opens in new tab)",
+              "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/"
+            ),
+            StatementText(" from the Information Commissioner’s Office.")
+          )
+        ).some,
+        marking = ListMap(
+          (PossibleAnswer("Yes")                          -> Mark.Pass),
+          (PossibleAnswer("No")                           -> Mark.Fail),
+          (PossibleAnswer("I do not share customer data") -> Mark.Pass)
+        ),
+        errorInfo = ErrorInfo("Select yes if you get your customers’ consent before sharing their personal data for marketing").some
+      )
+
+      val questionnaire = Questionnaire(
+        id = Questionnaire.Id("79590bd3-cc0d-49d9-a14d-6fa5dfc73f39"),
+        label = Questionnaire.Label("Marketing your software"),
+        questions = NonEmptyList.of(
+          QuestionItem(question1),
+          QuestionItem(question2, AskWhen.AskWhenContext(Keys.IN_HOUSE_SOFTWARE, "No")),
+          QuestionItem(question3, AskWhen.AskWhenContext(Keys.IN_HOUSE_SOFTWARE, "No")),
+          QuestionItem(question4, AskWhen.AskWhenContext(Keys.IN_HOUSE_SOFTWARE, "No"))
+        )
+      )
+    }
+
     object ItsaGeneral {
 
       val question1 = Question.YesNoQuestion(
@@ -938,102 +1014,118 @@ object QuestionnaireDAO {
 
       val questionnaire = Questionnaire(
         id = Questionnaire.Id("d43642d2-b741-458a-8008-bbd442b8b844"),
-        label = Questionnaire.Label("Income Tax Self Assessment (ITSA) - General"),
+        label = Questionnaire.Label("General"),
         questions = NonEmptyList.of(
-          QuestionItem(question1, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question2, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question4, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question5, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question6, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question7, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question8, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question9, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question10, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question11, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question12, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question13, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question14, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question16, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question17, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question18, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question19, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes")),
-          QuestionItem(question20, AskWhen.AskWhenContext(Keys.ITSA_END_TO_END, "Yes"))
+          QuestionItem(question1, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question2, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question4, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question5, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question6, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question7, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question8, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question9, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question10, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question11, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question12, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question13, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question14, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question16, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question17, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question18, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question19, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
+          QuestionItem(question20, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes"))
         )
       )
     }
 
-    object MarketingYourSoftware {
+    object ItsaInYear {
 
       val question1 = Question.YesNoQuestion(
-        Question.Id("169f2ba5-4a07-438a-8eaa-cfc0efd5cdcf"),
-        Wording("Do you use HMRC logos in your software, marketing or website?"),
-        statement = None,
-        yesMarking = Mark.Warn,
-        noMarking = Mark.Pass,
-        errorInfo = ErrorInfo("Select yes if you use HMRC logos in your software, marketing or website").some
-      )
-
-      val question2 = Question.ChooseOneOfQuestion(
-        Question.Id("3a37889c-6e6c-4aa8-a818-12ac28f7dcc2"),
-        Wording("Do adverts in your software comply with UK standards?"),
-        statement = Statement(
-          StatementText("Advertising that appears in your software (including third party advertising) must follow:"),
-          StatementBullets(
-            StatementLink("Advertising Standards Authority Codes (opens in new tab)", "https://www.asa.org.uk/codes-and-rulings/advertising-codes.html "),
-            StatementLink("UK marketing and advertising laws (opens in new tab)", "https://www.gov.uk/marketing-advertising-law/regulations-that-affect-advertising ")
-          )
-        ).some,
-        marking = ListMap(
-          (PossibleAnswer("Yes")                                 -> Mark.Pass),
-          (PossibleAnswer("No")                                  -> Mark.Warn),
-          (PossibleAnswer("There are no adverts in my software") -> Mark.Pass)
-        ),
-        errorInfo = ErrorInfo("Select yes if adverts in your software comply with UK standards").some
-      )
-
-      val question3 = Question.ChooseOneOfQuestion(
-        Question.Id("0b4695a0-f9bd-4595-9383-279f64ff3e2e"),
-        Wording("Do you advertise your software as ‘HMRC recognised’?"),
-        statement = Statement(
-          StatementText("Only use ‘HMRC recognised’ when advertising your software.  Do not use terms like ‘accredited’ or ‘approved’.")
-        ).some,
-        marking = ListMap(
-          PossibleAnswer("Yes")                            -> Mark.Pass,
-          PossibleAnswer("No, I call it something else")   -> Mark.Warn,
-          PossibleAnswer("I do not advertise my software") -> Mark.Pass
-        ),
-        errorInfo = ErrorInfo("Select yes if you advertise your software as ‘HMRC recognised’").some
-      )
-
-      val question4 = Question.ChooseOneOfQuestion(
-        Question.Id("1dd933ee-7f89-4eb4-a54e-bc54396afa55"),
-        Wording("Do you get customers’ consent before sharing their personal data for marketing?"),
+        Question.Id("17fe8a8e-6062-4f46-9138-c5bdd53e022e"),
+        Wording("Can your software retrieve business details using the Business Details (MTD) API?"),
         statement = Statement(
           CompoundFragment(
-            StatementText("You must not share customers’ personal data without their consent. Read the "),
+            StatementText("Can your software retrieve business details using the "),
             StatementLink(
-              "Direct Marketing Guidance (opens in new tab)",
-              "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/"
+              "Business Details (MTD) API (opens in new tab)",
+              "https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/business-details-api"
             ),
-            StatementText(" from the Information Commissioner’s Office.")
+            StatementText("?")
           )
         ).some,
-        marking = ListMap(
-          (PossibleAnswer("Yes")                          -> Mark.Pass),
-          (PossibleAnswer("No")                           -> Mark.Fail),
-          (PossibleAnswer("I do not share customer data") -> Mark.Pass)
-        ),
-        errorInfo = ErrorInfo("Select yes if you get your customers’ consent before sharing their personal data for marketing").some
+        yesMarking = Mark.Pass,
+        noMarking = Mark.Pass,
+        errorInfo = ErrorInfo("Select Yes to confirm that your software can retrieve business details using the Business Details (MTD) API or No if not").some
+      )
+
+      val question2 = Question.YesNoQuestion(
+        Question.Id("ef721e7b-7c98-4f71-8dc7-f7449195cd6c"),
+        Wording("If your software supports quarterly submissions, can users create and amend a business's quarterly period type?"),
+        statement = None,
+        yesMarking = Mark.Pass,
+        noMarking = Mark.Pass,
+        errorInfo =
+          ErrorInfo("Select Yes to confirm that if your software supports quarterly submissions, users can create and amend a business's quarterly period type or No if not").some
       )
 
       val questionnaire = Questionnaire(
-        id = Questionnaire.Id("79590bd3-cc0d-49d9-a14d-6fa5dfc73f39"),
-        label = Questionnaire.Label("Marketing your software"),
+        id = Questionnaire.Id("917253e2-ec08-4118-a35a-1424abe0570c"),
+        label = Questionnaire.Label("In year"),
         questions = NonEmptyList.of(
-          QuestionItem(question1),
-          QuestionItem(question2, AskWhen.AskWhenContext(Keys.IN_HOUSE_SOFTWARE, "No")),
-          QuestionItem(question3, AskWhen.AskWhenContext(Keys.IN_HOUSE_SOFTWARE, "No")),
-          QuestionItem(question4, AskWhen.AskWhenContext(Keys.IN_HOUSE_SOFTWARE, "No"))
+          QuestionItem(question1, AskWhen.AskWhenContext(Keys.ITSA_IN_YEAR, "Yes")),
+          QuestionItem(question2, AskWhen.AskWhenContext(Keys.ITSA_IN_YEAR, "Yes"))
+        )
+      )
+    }
+
+    object ItsaEndOfYear {
+
+      // Note - missed out question 1, not sure of wording.
+
+      val question2 = Question.YesNoQuestion(
+        Question.Id("0a1be1b5-ca5f-4747-a9c8-2999bb1bbf7f"),
+        Wording("If your software supports both cash and accruals, can customers retrieve and update their accounting type before final declaration using the Business Details (MTD) API?"),
+        statement = Statement(
+          CompoundFragment(
+            StatementText("If your software supports both cash and accruals, can customers retrieve and update their accounting type before final declaration using the "),
+            StatementLink(
+              "Business Details (MTD) API (opens in new tab)",
+              "https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/business-details-api"
+            ),
+            StatementText("?")
+          )
+        ).some,
+        yesMarking = Mark.Pass,
+        noMarking = Mark.Pass,
+        errorInfo = ErrorInfo(
+          "Select Yes to confirm that customers can retrieve and update their accounting type before final declaration using the Business Details (MTD) API if your software supports both cash and accruals or No if not"
+        ).some
+      )
+
+      val question3 = Question.YesNoQuestion(
+        Question.Id("f81df0b1-2934-4f03-8abb-577ae961c54a"),
+        Wording("Does your software retrieve final declaration obligations using the Obligations (MTD) API?"),
+        statement = Statement(
+          CompoundFragment(
+            StatementText("Does your software retrieve final declaration obligations using the "),
+            StatementLink(
+              "Obligations (MTD) API (opens in new tab)",
+              "https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/obligations-api"
+            ),
+            StatementText("?")
+          )
+        ).some,
+        yesMarking = Mark.Pass,
+        noMarking = Mark.Pass,
+        errorInfo = ErrorInfo("Select Yes to confirm that your software retrieves final declaration obligations using the Obligations (MTD) API or No if not").some
+      )
+
+      val questionnaire = Questionnaire(
+        id = Questionnaire.Id("49c38c51-9662-48f7-8bfc-ced1cc09addf"),
+        label = Questionnaire.Label("End of year"),
+        questions = NonEmptyList.of(
+          QuestionItem(question2, AskWhen.AskWhenContext(Keys.ITSA_END_OF_YEAR, "Yes")),
+          QuestionItem(question3, AskWhen.AskWhenContext(Keys.ITSA_END_OF_YEAR, "Yes"))
         )
       )
     }
@@ -1046,8 +1138,10 @@ object QuestionnaireDAO {
       CustomersAuthorisingYourSoftware.questionnaire,
       SoftwareSecurity.questionnaire,
       FraudPreventionHeaders.questionnaire,
+      MarketingYourSoftware.questionnaire,
       ItsaGeneral.questionnaire,
-      MarketingYourSoftware.questionnaire
+      ItsaInYear.questionnaire,
+      ItsaEndOfYear.questionnaire
     )
 
     val activeQuestionnaireGroupings =
@@ -1072,8 +1166,15 @@ object QuestionnaireDAO {
             HandlingPersonalData.questionnaire,
             SoftwareSecurity.questionnaire,
             FraudPreventionHeaders.questionnaire,
-            ItsaGeneral.questionnaire,
             CustomersAuthorisingYourSoftware.questionnaire
+          )
+        ),
+        GroupOfQuestionnaires(
+          heading = "Income Tax Self Assessment (ITSA)",
+          links = NonEmptyList.of(
+            ItsaGeneral.questionnaire,
+            ItsaInYear.questionnaire,
+            ItsaEndOfYear.questionnaire
           )
         )
       )

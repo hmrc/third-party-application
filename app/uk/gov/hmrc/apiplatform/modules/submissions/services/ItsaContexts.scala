@@ -18,7 +18,7 @@ package uk.gov.hmrc.apiplatform.modules.submissions.services
 
 object ItsaContexts {
 
-  def endToEndContexts = Set(
+  def generalContexts = Set(
     "individuals/business/details",
     "obligations/details",
     "individuals/business/self-employment",

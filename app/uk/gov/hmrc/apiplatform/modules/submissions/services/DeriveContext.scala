@@ -50,7 +50,7 @@ object DeriveContext {
       Keys.VAT_OR_ITSA             -> deriveFromSubscription(newUplift, subscriptions, FraudPrevention.contexts),
       Keys.IN_HOUSE_SOFTWARE       -> inHouse,
       Keys.NEW_TERMS_OF_USE_UPLIFT -> newUplift,
-      Keys.ITSA_END_TO_END         -> deriveFromSubscription(newUplift, subscriptions, ItsaContexts.endToEndContexts),
+      Keys.ITSA_GENERAL            -> deriveFromSubscription(newUplift, subscriptions, ItsaContexts.generalContexts),
       Keys.ITSA_IN_YEAR            -> deriveFromSubscription(newUplift, subscriptions, ItsaContexts.inYearContexts),
       Keys.ITSA_END_OF_YEAR        -> deriveFromSubscription(newUplift, subscriptions, ItsaContexts.endOfYearContexts)
     )

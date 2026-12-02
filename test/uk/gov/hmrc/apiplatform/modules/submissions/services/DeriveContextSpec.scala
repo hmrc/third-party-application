@@ -60,7 +60,7 @@ class DeriveContextSpec extends HmrcSpec with ApiIdentifierSyntax with UpliftReq
         Keys.VAT_OR_ITSA             -> "Yes",
         Keys.IN_HOUSE_SOFTWARE       -> "No",
         Keys.NEW_TERMS_OF_USE_UPLIFT -> "No",
-        Keys.ITSA_END_TO_END         -> "No",
+        Keys.ITSA_GENERAL            -> "No",
         Keys.ITSA_IN_YEAR            -> "No",
         Keys.ITSA_END_OF_YEAR        -> "No"
       )
@@ -74,7 +74,7 @@ class DeriveContextSpec extends HmrcSpec with ApiIdentifierSyntax with UpliftReq
         Keys.VAT_OR_ITSA             -> "No",
         Keys.IN_HOUSE_SOFTWARE       -> "Yes",
         Keys.NEW_TERMS_OF_USE_UPLIFT -> "No",
-        Keys.ITSA_END_TO_END         -> "No",
+        Keys.ITSA_GENERAL            -> "No",
         Keys.ITSA_IN_YEAR            -> "No",
         Keys.ITSA_END_OF_YEAR        -> "No"
       )
@@ -88,7 +88,7 @@ class DeriveContextSpec extends HmrcSpec with ApiIdentifierSyntax with UpliftReq
         Keys.VAT_OR_ITSA             -> "No",
         Keys.IN_HOUSE_SOFTWARE       -> "No",
         Keys.NEW_TERMS_OF_USE_UPLIFT -> "Yes",
-        Keys.ITSA_END_TO_END         -> "No",
+        Keys.ITSA_GENERAL            -> "No",
         Keys.ITSA_IN_YEAR            -> "No",
         Keys.ITSA_END_OF_YEAR        -> "No"
       )
