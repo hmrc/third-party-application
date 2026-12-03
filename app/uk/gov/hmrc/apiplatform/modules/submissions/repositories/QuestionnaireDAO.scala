@@ -1014,7 +1014,7 @@ object QuestionnaireDAO {
 
       val questionnaire = Questionnaire(
         id = Questionnaire.Id("d43642d2-b741-458a-8008-bbd442b8b844"),
-        label = Questionnaire.Label("General"),
+        label = Questionnaire.Label("ITSA General"),
         questions = NonEmptyList.of(
           QuestionItem(question1, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
           QuestionItem(question2, AskWhen.AskWhenContext(Keys.ITSA_GENERAL, "Yes")),
@@ -1070,7 +1070,7 @@ object QuestionnaireDAO {
 
       val questionnaire = Questionnaire(
         id = Questionnaire.Id("917253e2-ec08-4118-a35a-1424abe0570c"),
-        label = Questionnaire.Label("In year"),
+        label = Questionnaire.Label("ITSA In year"),
         questions = NonEmptyList.of(
           QuestionItem(question1, AskWhen.AskWhenContext(Keys.ITSA_IN_YEAR, "Yes")),
           QuestionItem(question2, AskWhen.AskWhenContext(Keys.ITSA_IN_YEAR, "Yes"))
@@ -1122,7 +1122,7 @@ object QuestionnaireDAO {
 
       val questionnaire = Questionnaire(
         id = Questionnaire.Id("49c38c51-9662-48f7-8bfc-ced1cc09addf"),
-        label = Questionnaire.Label("End of year"),
+        label = Questionnaire.Label("ITSA End of year"),
         questions = NonEmptyList.of(
           QuestionItem(question2, AskWhen.AskWhenContext(Keys.ITSA_END_OF_YEAR, "Yes")),
           QuestionItem(question3, AskWhen.AskWhenContext(Keys.ITSA_END_OF_YEAR, "Yes"))
