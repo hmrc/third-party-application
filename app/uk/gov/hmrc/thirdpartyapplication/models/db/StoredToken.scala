@@ -36,9 +36,9 @@ object StoredToken {
   def asApplicationToken(in: StoredToken): ApplicationToken = {
     ApplicationToken(
       in.clientId,
-      // in.accessToken,
-      in.clientSecrets.map(_.asClientSecret)
-      // in.lastAccessTokenUsage
+      in.accessToken,
+      in.clientSecrets.map(_.asClientSecret),
+      in.lastAccessTokenUsage
     )
   }
 }
