@@ -503,6 +503,6 @@ class TermsOfUseInvitationRepositoryISpec
   }
 
   private def anApplicationData(id: ApplicationId, name: String): StoredApplication = {
-    storedApp.withId(id).withName(ApplicationName(name)).copy(tokens = ApplicationTokens(StoredToken(ClientId.random, "ccc")))
+    storedApp.withId(id).withName(ApplicationName(name)).copy(tokens = ApplicationTokens(StoredToken(ClientId.random)))
   }
 }

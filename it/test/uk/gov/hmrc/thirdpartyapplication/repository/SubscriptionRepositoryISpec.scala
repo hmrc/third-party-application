@@ -234,13 +234,13 @@ class SubscriptionRepositoryISpec
   "Get API Version Collaborators" should {
 
     "return email addresses" in {
-      val app1 = anApplicationData(id = ApplicationId.random, clientId = generateClientId, user = List("match1@example.com", "match2@example.com"))
+      val app1 = anApplicationData(id = ApplicationId.random, clientId = ClientId.random, user = List("match1@example.com", "match2@example.com"))
       await(applicationRepository.save(app1))
 
-      val app2 = anApplicationData(id = ApplicationId.random, clientId = generateClientId, user = List("match3@example.com"))
+      val app2 = anApplicationData(id = ApplicationId.random, clientId = ClientId.random, user = List("match3@example.com"))
       await(applicationRepository.save(app2))
 
-      val doNotMatchApp = anApplicationData(id = ApplicationId.random, clientId = generateClientId, user = List("donotmatch@example.com"))
+      val doNotMatchApp = anApplicationData(id = ApplicationId.random, clientId = ClientId.random, user = List("donotmatch@example.com"))
       await(applicationRepository.save(doNotMatchApp))
 
       val api1 = "some-context-api1".asIdentifier("1.0")
@@ -262,7 +262,7 @@ class SubscriptionRepositoryISpec
       val partialEmailToMatch = "match"
       val app1                = anApplicationData(
         id = ApplicationId.random,
-        clientId = generateClientId,
+        clientId = ClientId.random,
         user = List(emailToMatch, "donot@example.com")
       )
 
@@ -286,9 +286,9 @@ class SubscriptionRepositoryISpec
       val api2Version = "api-2-version-2"
       val api3Version = "api-3-version-3"
 
-      val application1 = anApplicationData(id = ApplicationId.random, clientId = generateClientId)
-      val application2 = anApplicationData(id = ApplicationId.random, clientId = generateClientId)
-      val application3 = anApplicationData(id = ApplicationId.random, clientId = generateClientId)
+      val application1 = anApplicationData(id = ApplicationId.random, clientId = ClientId.random)
+      val application2 = anApplicationData(id = ApplicationId.random, clientId = ClientId.random)
+      val application3 = anApplicationData(id = ApplicationId.random, clientId = ClientId.random)
 
       await(applicationRepository.save(application1))
       await(applicationRepository.save(application2))
@@ -382,16 +382,7 @@ class SubscriptionRepositoryISpec
       .withState(state)
       .withAccess(access)
       .withCollaborators(collaborators)
-      .copy(tokens = ApplicationTokens(StoredToken(clientId, generateAccessToken)))
-  }
-
-  private def generateClientId = {
-    ClientId.random
-  }
-
-  private def generateAccessToken = {
-    val testAccessTokenLength = 5
-    nextString(testAccessTokenLength)
+      .copy(tokens = ApplicationTokens(StoredToken(clientId)))
   }
 
 }

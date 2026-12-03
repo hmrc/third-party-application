@@ -244,7 +244,7 @@ trait ApplicationRepositoryMockModule extends MockitoSugar with ArgumentMatchers
         val updatedApplication =
           application
             .copy(tokens =
-              ApplicationTokens(StoredToken(application.tokens.production.clientId, application.tokens.production.accessToken, otherClientSecrets))
+              ApplicationTokens(StoredToken(application.tokens.production.clientId, otherClientSecrets))
             )
 
         when(aMock.deleteClientSecret(eqTo(application.id), eqTo(clientSecretId))).thenReturn(successful(updatedApplication))

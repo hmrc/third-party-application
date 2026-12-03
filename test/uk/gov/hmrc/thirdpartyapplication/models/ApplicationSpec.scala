@@ -66,7 +66,7 @@ class ApplicationSpec extends utils.HmrcSpec with ApplicationStateFixtures with 
 
     StoredApplication.create(
       createApplicationRequest = request,
-      productionToken = StoredToken(ClientId("clientId"), "accessToken"),
+      productionToken = StoredToken(ClientId("clientId")),
       createdOn = instant
     )
   }
@@ -88,7 +88,7 @@ class ApplicationSpec extends utils.HmrcSpec with ApplicationStateFixtures with 
 
       StoredApplication.create(
         createApplicationRequest = request,
-        productionToken = StoredToken(ClientId("clientId"), "accessToken"),
+        productionToken = StoredToken(ClientId("clientId")),
         createdOn = instant
       )
     }

@@ -36,7 +36,7 @@ class ApplicationDataSpec extends HmrcSpec with UpliftRequestSamples with Collab
     val refreshTokensAvailableFor = GrantLength.EIGHTEEN_MONTHS.period
     "for version 1 requests" should {
       "do not set the check information when app is created without subs" in {
-        val token = StoredToken(ClientId.random, "st")
+        val token = StoredToken(ClientId.random)
 
         val request: CreateApplicationRequest =
           CreateApplicationRequestV1(
@@ -53,7 +53,7 @@ class ApplicationDataSpec extends HmrcSpec with UpliftRequestSamples with Collab
       }
 
       "set the check information for subscriptions when app is created with subs" in {
-        val token = StoredToken(ClientId.random, "st")
+        val token = StoredToken(ClientId.random)
 
         val request: CreateApplicationRequest =
           CreateApplicationRequestV1(
@@ -70,7 +70,7 @@ class ApplicationDataSpec extends HmrcSpec with UpliftRequestSamples with Collab
       }
 
       "ensure correct grant length when app is created" in {
-        val token = StoredToken(ClientId.random, "st")
+        val token = StoredToken(ClientId.random)
 
         val request: CreateApplicationRequest =
           CreateApplicationRequestV1(
@@ -88,7 +88,7 @@ class ApplicationDataSpec extends HmrcSpec with UpliftRequestSamples with Collab
     }
 
     "for version 2 requests" should {
-      val token = StoredToken(ClientId.random, "st")
+      val token = StoredToken(ClientId.random)
 
       val request: CreateApplicationRequest =
         CreateApplicationRequestV2(
