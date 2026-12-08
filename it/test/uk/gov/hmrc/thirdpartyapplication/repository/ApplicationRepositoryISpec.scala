@@ -61,7 +61,7 @@ object ApplicationRepositoryISpecExample extends ServerBaseISpec with FixedClock
     "appname",
     Set(Collaborators.Administrator(userId, LaxEmailAddress("bob@example.com"))),
     None,
-    ApplicationTokens(StoredToken(clientId, "accessABC", List(StoredClientSecret("a", instant, None, clientSecretId, "hashme")))),
+    ApplicationTokens(StoredToken(clientId, List(StoredClientSecret("a", instant, None, clientSecretId, "hashme")))),
     ApplicationState(State.Testing, None, None, None, instant),
     Access.Standard(
       importantSubmissionData = Some(ImportantSubmissionData(
@@ -100,7 +100,6 @@ object ApplicationRepositoryISpecExample extends ServerBaseISpec with FixedClock
     "tokens"                    -> Json.obj(
       "production" -> Json.obj(
         "clientId"      -> JsString(clientId.toString()),
-        "accessToken"   -> JsString("accessABC"),
         "clientSecrets" -> JsArray(Seq(Json.obj(
           "name"         -> JsString("a"),
           "createdOn"    -> MongoJavatimeHelper.asJsValue(instant),
@@ -227,13 +226,6 @@ class ApplicationRepositoryISpec
     await(notificationRepository.ensureIndexes())
     await(subscriptionRepository.ensureIndexes())
     await(applicationRepository.ensureIndexes())
-  }
-
-  private def generateClientId = ClientId.random
-
-  private def generateAccessToken = {
-    val lengthOfRandomToken = 5
-    nextString(lengthOfRandomToken)
   }
 
   "mongo formats" should {
@@ -508,7 +500,6 @@ class ApplicationRepositoryISpec
       val applicationTokens = ApplicationTokens(
         StoredToken(
           ClientId("aaa"),
-          generateAccessToken,
           List(
             aClientSecret(
               name = "Default",
@@ -558,7 +549,6 @@ class ApplicationRepositoryISpec
         ApplicationTokens(
           StoredToken(
             ClientId("aaa"),
-            generateAccessToken,
             List(
               secretToUpdate,
               aClientSecret(
@@ -843,11 +833,11 @@ class ApplicationRepositoryISpec
   "fetchAll" should {
     val application1 = anApplicationDataForTest(
       id = ApplicationId.random,
-      prodClientId = generateClientId
+      prodClientId = ClientId.random
     )
     val application2 = anApplicationDataForTest(
       id = ApplicationId.random,
-      prodClientId = generateClientId
+      prodClientId = ClientId.random
     )
     val application3 = createAppWithStatusUpdatedOn(
       state = State.Deleted
@@ -888,11 +878,11 @@ class ApplicationRepositoryISpec
     "ensure function is called for every Application in collection" in {
       val firstApplication  = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       )
       val secondApplication = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       )
 
       await(applicationRepository.save(firstApplication))
@@ -921,19 +911,19 @@ class ApplicationRepositoryISpec
 
       val application1 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       )
         .withName(ApplicationName("organisations/trusts"))
 
       val application2 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       )
         .withName(ApplicationName("application.com"))
 
       val application3 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       )
         .withName(ApplicationName("Get) Vat Done (Fast)"))
 
@@ -982,7 +972,7 @@ class ApplicationRepositoryISpec
 
         val application = anApplicationDataForTest(
           id = ApplicationId.random,
-          prodClientId = generateClientId
+          prodClientId = ClientId.random
         )
         await(applicationRepository.save(application))
 
@@ -1355,12 +1345,12 @@ class ApplicationRepositoryISpec
     "return count of documents with missing description" in {
       val appWithNoDescription = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       )
         .copy(description = None)
       val appWithDescription   = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       )
         .copy(description = Some("A description"))
 
@@ -1378,11 +1368,11 @@ class ApplicationRepositoryISpec
     "return count of documents in the collection" in {
       val application1 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       )
       val application2 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       )
 
       await(applicationRepository.save(application1))
@@ -1623,7 +1613,7 @@ class ApplicationRepositoryISpec
         }),
         createdOn = instant.plus(timeOffset),
         environment = environment,
-        tokens = ApplicationTokens(StoredToken(ClientId.random, "access token"))
+        tokens = ApplicationTokens(StoredToken(ClientId.random))
       )
       await(applicationRepository.save(app))
       app
@@ -1705,11 +1695,11 @@ class ApplicationRepositoryISpec
     val user2 = developerEmail2.developer()
 
     "return only the APIs that the user's apps are subscribed to, without duplicates" in {
-      val app1            = anApplicationDataForTest(id = ApplicationId.random, prodClientId = generateClientId).withCollaborators(user1)
+      val app1            = anApplicationDataForTest(id = ApplicationId.random, prodClientId = ClientId.random).withCollaborators(user1)
       await(applicationRepository.save(app1))
-      val app2            = anApplicationDataForTest(id = ApplicationId.random, prodClientId = generateClientId).withCollaborators(user1)
+      val app2            = anApplicationDataForTest(id = ApplicationId.random, prodClientId = ClientId.random).withCollaborators(user1)
       await(applicationRepository.save(app2))
-      val someoneElsesApp = anApplicationDataForTest(id = ApplicationId.random, prodClientId = generateClientId).withCollaborators(user2)
+      val someoneElsesApp = anApplicationDataForTest(id = ApplicationId.random, prodClientId = ClientId.random).withCollaborators(user2)
       await(applicationRepository.save(someoneElsesApp))
 
       val helloWorldApi1 = "hello-world".asIdentifier("1.0")
@@ -1729,8 +1719,8 @@ class ApplicationRepositoryISpec
     }
 
     "return empty when the user is not a collaborator of any apps" in {
-      val app1 = anApplicationDataForTest(id = ApplicationId.random, prodClientId = generateClientId).withCollaborators(user2)
-      val app2 = anApplicationDataForTest(id = ApplicationId.random, prodClientId = generateClientId).withCollaborators(user1)
+      val app1 = anApplicationDataForTest(id = ApplicationId.random, prodClientId = ClientId.random).withCollaborators(user2)
+      val app2 = anApplicationDataForTest(id = ApplicationId.random, prodClientId = ClientId.random).withCollaborators(user1)
 
       await(applicationRepository.save(app1))
       await(applicationRepository.save(app2))
@@ -1745,7 +1735,7 @@ class ApplicationRepositoryISpec
     }
 
     "return empty when the user's apps are not subscribed to any API" in {
-      val app = anApplicationDataForTest(id = ApplicationId.random, prodClientId = generateClientId).withCollaborators(user1)
+      val app = anApplicationDataForTest(id = ApplicationId.random, prodClientId = ClientId.random).withCollaborators(user1)
       await(applicationRepository.save(app))
 
       val developerId                = app.collaborators.head.userId
@@ -1762,17 +1752,17 @@ class ApplicationRepositoryISpec
 
       val application1 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       ).withCollaborators(Administrator(emailAddress = email, userId = UserIdData.one), Developer(emailAddress = ResponsibleIndividualData.one.emailAddress, userId = UserIdData.one))
 
       val application2 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       ).withCollaborators(Developer(emailAddress = ResponsibleIndividualData.one.emailAddress, userId = UserIdData.one))
 
       val application3 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       ).withCollaborators(Administrator(emailAddress = ResponsibleIndividualData.one.emailAddress, userId = UserIdData.one))
         .withState(appStateDeleted)
 
@@ -1790,17 +1780,17 @@ class ApplicationRepositoryISpec
 
       val application1 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       ).withCollaborators(Administrator(emailAddress = email, userId = UserIdData.one))
 
       val application2 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       ).withCollaborators(Developer(emailAddress = email, userId = UserIdData.one))
 
       val application3 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       ).withCollaborators(Administrator(emailAddress = email, userId = UserIdData.one))
         .withState(appStateDeleted)
 
@@ -1817,19 +1807,19 @@ class ApplicationRepositoryISpec
     "return two applications where the email is an RI" in {
       val application1 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       ).withCollaborators(Administrator(emailAddress = email, userId = UserIdData.one))
         .copy(access = standardAccessWithSubmission)
 
       val application2 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       ).withCollaborators(Developer(emailAddress = email, userId = UserIdData.one))
         .copy(access = standardAccessWithSubmission)
 
       val application3 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       ).withCollaborators(Administrator(emailAddress = email, userId = UserIdData.one))
         .withState(appStateDeleted)
 
@@ -1847,19 +1837,19 @@ class ApplicationRepositoryISpec
 
       val application1 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       ).withCollaborators(Administrator(emailAddress = ResponsibleIndividualData.one.emailAddress, userId = UserIdData.one))
         .copy(access = standardAccessWithSubmission)
 
       val application2 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       ).withCollaborators(Developer(emailAddress = email, userId = UserIdData.one))
         .copy(access = standardAccessWithSubmission)
 
       val application3 = anApplicationDataForTest(
         id = ApplicationId.random,
-        prodClientId = generateClientId
+        prodClientId = ClientId.random
       ).withCollaborators(Administrator(emailAddress = LaxEmailAddressData.one, userId = UserIdData.three))
 
       await(applicationRepository.save(application1))
