@@ -50,7 +50,7 @@ object StoredApplicationData extends FixedClock {
 }
 
 trait StoredApplicationFixtures extends CoreApplicationFixtures with FixedClock {
-  val productionToken       = StoredApplicationData.productionToken
+  val productionToken = StoredApplicationData.productionToken
 
   val storedApp = StoredApplicationData.storedApp
 

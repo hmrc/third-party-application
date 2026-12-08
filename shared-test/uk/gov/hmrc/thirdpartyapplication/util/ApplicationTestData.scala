@@ -26,7 +26,7 @@ trait ApplicationTestData extends ApplicationWithCollaboratorsFixtures with Coll
 
   def aSecret(secret: String): StoredClientSecret = StoredClientSecret(secret.takeRight(4), hashedSecret = secret.bcrypt(4), createdOn = instant)
 
-  val productionToken       = StoredToken(ClientId("aaa"), List(aSecret("secret1"), aSecret("secret2")))
+  val productionToken = StoredToken(ClientId("aaa"), List(aSecret("secret1"), aSecret("secret2")))
 
   val anApplicationData = StoredApplication(
     id = standardApp.id,

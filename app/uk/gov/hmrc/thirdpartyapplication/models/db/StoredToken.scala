@@ -24,7 +24,7 @@ import uk.gov.hmrc.thirdpartyapplication.models.db.StoredClientSecret
 
 case class StoredToken(
     clientId: ClientId,
-    clientSecrets: List[StoredClientSecret] = List(),
+    clientSecrets: List[StoredClientSecret] = List()
   ) {
   def asApplicationToken: ApplicationToken = StoredToken.asApplicationToken(this)
 }
@@ -34,7 +34,7 @@ object StoredToken {
   def asApplicationToken(in: StoredToken): ApplicationToken = {
     ApplicationToken(
       in.clientId,
-      in.clientSecrets.map(_.asClientSecret),
+      in.clientSecrets.map(_.asClientSecret)
     )
   }
 }

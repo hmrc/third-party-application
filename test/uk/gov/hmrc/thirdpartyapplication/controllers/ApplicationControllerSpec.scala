@@ -144,7 +144,7 @@ class ApplicationControllerSpec
   val credentialServiceResponseToken: ApplicationToken =
     ApplicationToken(
       clientId = ClientId("111"),
-      clientSecrets = List(ClientSecret(ClientSecret.Id.random, "222", createdOn = instant)),
+      clientSecrets = List(ClientSecret(ClientSecret.Id.random, "222", createdOn = instant))
     )
 
   "update approval" should {
